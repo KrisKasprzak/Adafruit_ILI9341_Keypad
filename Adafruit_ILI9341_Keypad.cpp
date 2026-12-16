@@ -907,7 +907,7 @@ void Keyboard::getInput() {
 				break;
 			  }
 			}
-			for (b = 58; b < 66; b++) {
+			for (b = 58; b < 64; b++) {
 		
 			  if (Pressed(&Buttons[b], b + 33) && !found) {
 				dn[np] = (char)(b + 33);
@@ -989,6 +989,7 @@ void Keyboard::getInput() {
         CapsLock = !CapsLock;
         SpecialChar = false;
         SpecialChar = false;
+        d->fillRect(Col10, Row3, Size, Size, kcolor); // > display bug fix
         for (i = 15; i < 25; i++) {
           DrawButton(&Buttons[i], i + 33, BUTTON_RELEASED);
         }
@@ -1013,7 +1014,7 @@ void Keyboard::getInput() {
           for (i = 25; i < 32; i++) {
             DrawButton(&Buttons[i], i + 33, BUTTON_RELEASED);
           }
-          for (i = 58; i < 66; i++) {
+          for (i = 58; i < 64; i++) {
             DrawButton(&Buttons[i], i + 33, BUTTON_RELEASED);
           }
           for (i = 58; i < 64; i++) {
